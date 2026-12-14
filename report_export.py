@@ -16,7 +16,7 @@ GAP_TYPES = {"conflict_between_papers": "Papers disagree", "inferred_across_pape
              "stated_by_authors": "Stated by the authors"}
 COVERAGE = {"addressed": "addressed by the papers", "partially_addressed": "partly addressed by the papers",
             "unaddressed": "not addressed by the papers"}
-STRENGTH = {"high": 0, "medium": 1, "low": 2}
+STRENGTH = {"high": 0, "medium": 1, "low": 2} #CONFIDENCE
 CHECK_ORDER = {"still_open": 0, "possibly_addressed": 1}
 
 
@@ -82,8 +82,6 @@ def reference_text(paper, references):
     return f"{authors} ({paper.get('year') or 'n.d.'}). {paper['title']}. arXiv. {link}"
 
 
-FOOTER = ("Built by Python from the agents' checked results; no AI wrote this report. Research Gap Finder, "
-          "INSE 691 group project.")
 METHOD = (
     "Papers were retrieved from arXiv by a search agent. A second agent compared them and listed the research "
     "gaps, supporting each with quotations. A third agent checked the quotations against the paper text and "
@@ -155,7 +153,6 @@ def paper_blocks(c):
     blocks.append(("h1", "References"))
     for pid, paper in c["papers"].items():
         blocks.append(("reference", (cite(pid), reference_text(paper, c["references"]))))
-    blocks.append(("note", FOOTER))
     return blocks
 
 
@@ -253,8 +250,6 @@ def to_docx(run):
             p.paragraph_format.left_indent = Inches(0.4)
             p.paragraph_format.first_line_indent = Inches(-0.4)
             p.paragraph_format.tab_stops.add_tab_stop(Inches(0.4))
-        elif kind == "note":
-            add([(value, "i")], size=9, align=left, colour=grey)
     buffer = io.BytesIO()
     doc.save(buffer)
     return buffer.getvalue()
@@ -339,7 +334,6 @@ def to_pdf(run):
         "cell": style("cell", size=9),
         "head": style("head", bold, 9),
         "reference": style("reference", size=10, leftIndent=28, bulletIndent=0, spaceAfter=4),
-        "note": style("note", italic, 9, textColor=grey, spaceBefore=18),
     }
     story = []
     for kind, value in paper_blocks(c):
