@@ -253,8 +253,11 @@ function agentBoxes(status) {  // one box per agent, as on the Lab 4 page: waiti
 }
 
 function leftPageHtml(status) {  // page 1, the overview: progress, verdict, list of gaps
-  let html = `<h3>Progress</h3>${agentBoxes(status)}`;
   const report = status.gap_report, verdict = status.verification;
+  const stat = (number, label) => `<div class="stat"><b>${number}</b><span>${label}</span></div>`;
+  let html = status.done && report ? `<div class="stats">${stat(report.gaps.length, 'Research gaps found')}${stat(status.papers.length, 'Papers compared')}
+    ${stat(verdict ? verdict.gap_checks.filter(c => c.status === 'still_open').length : '?', 'Still open after a wider search')}</div>` : '';
+  html += `<h3>Progress</h3>${agentBoxes(status)}`;
   if (status.done && report) {
     const open = verdict ? verdict.gap_checks.filter(c => c.status === 'still_open').length : 0;
     const kind = !verdict ? 'none' : verdict.verdict === 'accept' ? 'ok' : 'partial';
@@ -418,6 +421,7 @@ function showTab(tab, focus) {
   currentTab = tab;
   $('right-page').scrollTop = 0;
   renderBook(shownRun);
+  if ($('spread').getBoundingClientRect().top < 0) $('spread').scrollIntoView();
   if (focus) $(`tab-${tab}`).focus();
   if (canTurn) turnPage(page, before, forward);
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {  // the new page slides in from the side it comes from
@@ -494,7 +498,7 @@ $('right-page').addEventListener('click', event => {  // overview: jump to a gap
   if (!item) return;
   if (currentTab !== 'gaps') showTab('gaps');
   const target = $(`gap-${item.dataset.goto}`);
-  if (target) $('right-page').scrollTo({top: target.offsetTop - 20, behavior: 'smooth'});
+  if (target) target.scrollIntoView({block: 'center', behavior: 'smooth'});
 });
 
 function listHtml(items, empty) {
@@ -892,6 +896,9 @@ $('download').addEventListener('click', async () => {
 
 // ---------- 7. Help, toast, keyboard ----------
 $('help-crew').innerHTML = CREW.slice(1).map(m => `<li><b>${esc(m.name)}</b><span>${esc(m.about)}</span></li>`).join('');
+// the three agents under the question, each toy on its own artwork
+$('agent-cards').innerHTML = CREW.slice(1).map(m => `<article class="agent-card"><div class="agent-art">${toy(m, '')}</div>
+  <div><h3>${esc(m.name)}</h3><p>${esc(m.about)}</p></div></article>`).join('');
 $('help-btn').addEventListener('click', () => $('help').showModal());
 
 let toastTimer = null;

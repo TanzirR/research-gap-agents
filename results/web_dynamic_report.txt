@@ -1,52 +1,35 @@
-Question: autonomous security operations center agents
+Question: What are the limitations of using LLMs to generate unit tests?
 
 Papers found
-  P1 (2026) Adaptive Adversaries: A Multi-Turn, Multi-LLM Benchmark for LLM Agent Security
-     http://arxiv.org/abs/2607.18063v2
-  P2 (2025) ACE: A Security Architecture for LLM-Integrated App Systems
-     http://arxiv.org/abs/2504.20984v3
-  P10 (2025) Specification and Evaluation of Multi-Agent LLM Systems -- Prototype and Cybersecurity Applications
-     http://arxiv.org/abs/2506.10467v4
-  P12 (2025) DefenderBench: A Toolkit for Evaluating Language Agents in Cybersecurity Environments
-     http://arxiv.org/abs/2506.00739v4
-  P16 (2025) Coherence-driven inference for cybersecurity
-     http://arxiv.org/abs/2509.18520v1
+  P1 (2026) YouZhi: Towards High-Concurrency Financial LLMs via Adaptive GQA-to-MLA Transition
+     http://arxiv.org/abs/2606.05868v1
+  P2 (2025) Generation-Time vs. Post-hoc Citation: A Holistic Evaluation of LLM Attribution
+     http://arxiv.org/abs/2509.21557v2
+  P3 (2026) TAM-Eval: Evaluating LLMs for Automated Unit Test Maintenance
+     http://arxiv.org/abs/2601.18241v1
+  P4 (2023) FFT: Towards Harmlessness Evaluation and Analysis for LLMs with Factuality, Fairness, Toxicity
+     http://arxiv.org/abs/2311.18580v2
+  P5 (2025) Tracking the Moving Target: A Framework for Continuous Evaluation of LLM Test Generation in Industry
+     http://arxiv.org/abs/2504.18985v1
+  P6 (2023) No More Manual Tests? Evaluating and Improving ChatGPT for Unit Test Generation
+     http://arxiv.org/abs/2305.04207v3
+  P7 (2026) Measuring Five-Nines Reliability: Sample-Efficient LLM Evaluation in Saturated Benchmarks
+     http://arxiv.org/abs/2605.11209v1
+  P8 (2026) TREK: A Travel Reasoning and Evaluation Kit for LLM Agents in Complex Trip Planning
+     http://arxiv.org/abs/2607.26977v2
+  P9 (2023) ChatUniTest: A Framework for LLM-Based Test Generation
+     http://arxiv.org/abs/2305.04764v2
+  P10 (2025) Evaluating LLM-Based Regression Test Generation
+     http://arxiv.org/abs/2501.11086v2
+  P11 (2012) Study Paper on Test Case generation for GUI Based Testing
+     http://arxiv.org/abs/1202.4527v1
+  P12 (2025) PALM: Synergizing Program Analysis and LLMs to Enhance Rust Unit Test Coverage
+     http://arxiv.org/abs/2506.09002v3
+  P13 (2024) HITS: High-coverage LLM-based Unit Test Generation via Method Slicing
+     http://arxiv.org/abs/2408.11324v1
+  P14 (2026) Spec-Test Coverage Gap: Detecting Overspecified Tests in SWE-Bench-Style Benchmarks
+     http://arxiv.org/abs/2611.31839v1
+  P15 (2024) VerilogReader: LLM-Aided Hardware Test Generation
+     http://arxiv.org/abs/2406.04373v1
 
-Gaps (partially addressed by the papers)
-  1. End-to-end autonomous SOC operation remains unestablished: the evaluated agent-security scaffold lacks tools and externally observed state changes, while the blue-team inference work says integration into human workflows has not been considered.
-     Type: shared weakness, high confidence
-     P1: "The frontier scaffold has no tools, retrieval, or externally observed state changes."
-     P16: "the integration of automatic CDI into human workflows has not yet been considered."
-     Gap check: possibly addressed (40 other papers read: 20 arXiv, 20 Semantic Scholar)
-       These papers describe autonomous cyber-defense or SOC agent architectures, including SOC threat detection, event correlation, response, or first-level incident analysis.
-       Agentic SOC: A Hierarchical Swarm-Orchestrated Multi-Agent LLM Architecture for Autonomous OT Cyber Defense (2026) https://doi.org/10.1109/IWCMC69287.2026.11579813
-       Autonomous Cyber Defense: Integrating Artificial Intelligence into Security Operations Infrastructure (2026) https://doi.org/10.36227/techrxiv.177220010.09329216/v1
-       HERMES-SOC: An AI Agent as the First Incident Analyst for Small-Scale Security Operations Centers (2026) https://doi.org/10.1109/ICICN71760.2026.11745081
-  2. DefenderBench does not yet cover the breadth of cybersecurity tasks; its current evaluation is limited to five tasks.
-     Type: stated by the authors, high confidence
-     P12: "DefenderBench currently includes only five cybersecurity-related tasks, which we acknowledge is not exhaustive in covering the breadth of challenges in the domain."
-     Gap check: possibly addressed (19 other papers read: 19 arXiv, Semantic Scholar busy)
-       CS-Eval describes a comprehensive cybersecurity benchmark, which may address the stated lack of breadth in cybersecurity task evaluation.
-       CS-Eval: A Comprehensive Large Language Model Benchmark for CyberSecurity (2024) http://arxiv.org/abs/2411.16239v3
-  3. Evidence remains bounded by selected benchmark scenarios and artificial examples, leaving performance on diverse real-world SOC data and situations unresolved.
-     Type: shared weakness, medium confidence
-     P1: "The intervention studies also cover selected scenarios and model pairings."
-     P16: "The examples discussed above are rather simple and artificial. Future work will require a robust pipeline to preprocess real data at scale"
-     Gap check: still open (20 other papers read: 20 arXiv, Semantic Scholar busy)
-
-Missing data
-  - P2: limitations section not available; only the abstract was available.
-  - P10: abstract-only record; limitations and other full-text sections were unavailable.
-  - P16: limitations section not available; the conclusion was available.
-
-Security flags
-  - none
-
-Verdict: revise (1 quotes not found, 0 gaps not fully supported)
-
-References
-  - Jain, D., Hartmann, D., & Li, C. (2026). Adaptive Adversaries: A Multi-Turn, Multi-LLM Benchmark for LLM Agent Security. arXiv. http://arxiv.org/abs/2607.18063v2
-  - Li, E., Mallick, T., Rose, E., et al. (2025). ACE: A Security Architecture for LLM-Integrated App Systems. arXiv. https://doi.org/10.14722/ndss.2026.230352
-  - Härer, F. (2025). Specification and Evaluation of Multi-Agent LLM Systems -- Prototype and Cybersecurity Applications. arXiv. https://doi.org/10.1109/Cyber-AI66431.2025.11233474
-  - Zhang, C., Cote, M.-A., Albada, M., et al. (2025). DefenderBench: A Toolkit for Evaluating Language Agents in Cybersecurity Environments. arXiv. http://arxiv.org/abs/2506.00739v4
-  - Huntsman, S. (2025). Coherence-driven inference for cybersecurity. arXiv. http://arxiv.org/abs/2509.18520v1
+You stopped this search.

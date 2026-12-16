@@ -6,8 +6,9 @@
 <title>Research Gap Finder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/design.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the question</a>
@@ -48,6 +49,7 @@
       <div class="stage-copy">
         <h1>What hasn't research answered yet?</h1>
         <p class="lede">Ask a research question. Four agents find real papers on arXiv, compare them, check every quote, and list the research gaps that are still open.</p>
+        <div class="mesh">
         <form id="ask" class="ask" novalidate>
           <label for="question" class="sr-only">Your research question</label>
           <textarea id="question" rows="3" maxlength="500" placeholder="For example: How well do LLM-based code review tools work in practice?" aria-describedby="count note"></textarea>
@@ -58,6 +60,7 @@
           </div>
           <p class="note" id="note" role="alert"></p>
         </form>
+        </div>
         <div class="examples" aria-label="Example questions">
           <p class="examples-label">Or start from an example</p>
           <div class="ex-list">
@@ -66,6 +69,7 @@
             <button type="button" class="chip">Does chain-of-thought prompting improve code generation?</button>
           </div>
         </div>
+        <div class="agent-cards" id="agent-cards"></div>
       </div>
       <div class="closed-wrap" aria-hidden="true" title="Type your question to write its title">
         <div class="book3d" id="book3d">
