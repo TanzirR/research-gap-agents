@@ -4,6 +4,9 @@ Three agents and a Research Manager, built with the OpenAI Agents SDK. For a res
 papers on arXiv, reports what each paper covers and what is still unsolved (the gaps), and
 verifies every quote. One OpenAI key is used for all agents.
 
+<img width="647" height="458" alt="image" src="https://github.com/user-attachments/assets/28eabc4b-132f-4e76-ba31-9dcb098aeae4" />
+
+
 ## Setup
 
 Use Python 3.10 or newer. Open a terminal in this folder and install the packages:
