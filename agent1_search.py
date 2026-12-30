@@ -1,9 +1,7 @@
-"""Agent 1: Paper Searching & Indexing Agent (my teammate Tanzir's agent).
+"""Agent 1: Paper Searching & Indexing Agent 
 
-Used here so the system works on real papers. Section 2 is Tanzir's search_arxiv(), copied unchanged
-from his arxiv_tool.py. The rest of this file only connects it to my system: it drops off-topic papers
-and downloads each paper's full text so Agent 2 can read its sections. My agents are 2 and 3.
-Read top to bottom: Tanzir's search -> tools -> output -> agent -> Python check.
+It drops off-topic papers and downloads each paper's full text so Agent 2 can read its sections. My agents are 2 and 3.
+Read top to bottom: search -> tools -> output -> agent -> Python check.
 """
 
 # %% 1. Imports
